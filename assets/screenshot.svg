@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="260" viewBox="0 0 1120 260" role="img" aria-labelledby="title desc">
+  <title id="title">pi-project-footer demo</title>
+  <desc id="desc">A terminal-style screenshot showing the project footer with project, path, usage, model, and status segments.</desc>
+  <rect width="1120" height="260" rx="18" fill="#111827"/>
+  <rect x="24" y="24" width="1072" height="212" rx="12" fill="#030712" stroke="#374151"/>
+  <text x="48" y="62" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">╭────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+  <text x="48" y="96" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">│  pi conversation content…                                                                  │</text>
+  <text x="48" y="130" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">╰────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+
+  <rect x="48" y="156" width="184" height="30" rx="0" fill="#6d28d9"/>
+  <text x="62" y="177" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">pi-project-footer</text>
+  <text x="244" y="177" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">~/Development/projects/pi-project-footer (main) • footer-polish</text>
+
+  <text x="48" y="210" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">↑12k ↓2.1k R38k $0.014 41.3%/200k (auto)</text>
+  <text x="816" y="210" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">claude-sonnet-4 • medium</text>
+
+  <text x="48" y="232" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">jj</text>
+  <text x="70" y="232" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">: </text>
+  <text x="88" y="232" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">clean</text>
+  <text x="140" y="232" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16"> │ </text>
+  <text x="170" y="232" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">goal</text>
+  <text x="220" y="232" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">: </text>
+  <text x="238" y="232" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">active</text>
+  <text x="290" y="232" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16"> │ </text>
+  <text x="320" y="232" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">rtk</text>
+  <text x="350" y="232" fill="#6b7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">: </text>
+  <text x="368" y="232" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">enabled</text>
+</svg>

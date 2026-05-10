@@ -27,6 +27,7 @@
     ]
   },
   "files": [
+    "assets",
     "extensions",
     "README.md",
     "LICENSE"

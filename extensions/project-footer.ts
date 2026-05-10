@@ -42,6 +42,15 @@ type NormalizedStatus = {
 	tone: StatusTone;
 };
 
+type StatusVisibilityMode = "compact" | "verbose";
+
+type StatusVisibilityConfig = {
+	hideEmpty: boolean;
+	hiddenKeys: Set<string>;
+	mode: StatusVisibilityMode;
+	maxCount?: number;
+};
+
 type UsageTotals = {
 	input: number;
 	output: number;
@@ -203,18 +212,64 @@ function formatTokens(count: number): string {
 function styledStatusSegment(status: NormalizedStatus, theme: Theme): string {
 	const label = theme.fg("accent", theme.bold(status.label));
 	const separator = theme.fg("dim", ": ");
-	const value = theme.fg(status.tone, status.value);
+	const value = theme.fg(status.tone, status.value || "none");
 	return `${label}${separator}${value}`;
 }
 
-function sortedStatuses(footerData: ReadonlyFooterDataProvider): NormalizedStatus[] {
-	return Array.from(footerData.getExtensionStatuses().entries())
+function envFlag(name: string, defaultValue: boolean): boolean {
+	const value = process.env[name]?.trim().toLowerCase();
+	if (value === undefined || value === "") return defaultValue;
+	return !["0", "false", "no", "off"].includes(value);
+}
+
+function envList(name: string): Set<string> {
+	return new Set((process.env[name] ?? "")
+		.split(",")
+		.map((part) => part.trim().toLowerCase())
+		.filter(Boolean));
+}
+
+function envPositiveInteger(name: string): number | undefined {
+	const parsed = Number.parseInt(process.env[name] ?? "", 10);
+	return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+}
+
+function statusVisibilityConfig(): StatusVisibilityConfig {
+	const mode = process.env.PI_PROJECT_FOOTER_STATUS_MODE?.trim().toLowerCase() === "verbose" ? "verbose" : "compact";
+	return {
+		hideEmpty: envFlag("PI_PROJECT_FOOTER_HIDE_EMPTY_STATUSES", mode === "compact"),
+		hiddenKeys: envList("PI_PROJECT_FOOTER_HIDE_STATUS_KEYS"),
+		mode,
+		maxCount: envPositiveInteger("PI_PROJECT_FOOTER_MAX_STATUS_COUNT"),
+	};
+}
+
+function isEmptyStatus(status: NormalizedStatus): boolean {
+	return status.value.trim().length === 0 || /^(?:empty|none|no status|inactive|disabled|off)$/i.test(status.value.trim());
+}
+
+function isNoGoalStatus(status: NormalizedStatus): boolean {
+	return status.key.toLowerCase() === "goal" && /^(?:empty|none|no goal|inactive|disabled|off)$/i.test(status.value.trim());
+}
+
+function shouldShowStatus(status: NormalizedStatus, config: StatusVisibilityConfig): boolean {
+	if (config.hiddenKeys.has(status.key.toLowerCase())) return false;
+	if (config.mode === "compact" && isNoGoalStatus(status)) return false;
+	if (config.hideEmpty && isEmptyStatus(status)) return false;
+	return true;
+}
+
+function sortedStatuses(footerData: ReadonlyFooterDataProvider, config: StatusVisibilityConfig = statusVisibilityConfig()): NormalizedStatus[] {
+	const statuses = Array.from(footerData.getExtensionStatuses().entries())
 		.sort(([leftKey], [rightKey]) => {
 			const leftPriority = STATUS_PRIORITY[leftKey] ?? 1000;
 			const rightPriority = STATUS_PRIORITY[rightKey] ?? 1000;
 			return leftPriority === rightPriority ? leftKey.localeCompare(rightKey) : leftPriority - rightPriority;
 		})
-		.map(([key, text]) => normalizeStatus(key, text));
+		.map(([key, text]) => normalizeStatus(key, text))
+		.filter((status) => shouldShowStatus(status, config));
+
+	return config.maxCount === undefined ? statuses : statuses.slice(0, config.maxCount);
 }
 
 function addNumber(left: number, right: unknown): number {
@@ -487,11 +542,19 @@ export const __test__ = {
 	formatTokens,
 	installFooter,
 	ownsInstalledFooter,
+	envFlag,
+	envList,
+	envPositiveInteger,
+	isEmptyStatus,
+	isNoGoalStatus,
 	normalizeStatus,
 	pathPalette,
 	sanitizeStatusText,
 	shortPath,
+	shouldShowStatus,
+	sortedStatuses,
 	statusLabel,
 	statusTone,
+	statusVisibilityConfig,
 	stripStatusLabel,
 };
