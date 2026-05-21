@@ -7,12 +7,12 @@
   "author": "Jordan Munch O'Hare",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/ohare93/pi-project-footer.git"
+    "url": "git+ssh://git@github.com/jeprecated/pi-project-footer.git"
   },
   "bugs": {
-    "url": "https://github.com/ohare93/pi-project-footer/issues"
+    "url": "https://github.com/jeprecated/pi-project-footer/issues"
   },
-  "homepage": "https://github.com/ohare93/pi-project-footer#readme",
+  "homepage": "https://github.com/jeprecated/pi-project-footer#readme",
   "keywords": [
     "pi-package",
     "pi",

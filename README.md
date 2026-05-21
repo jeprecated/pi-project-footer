@@ -18,7 +18,7 @@ It shows:
 From git:
 
 ```sh
-pi install git:github.com:ohare93/pi-project-footer
+pi install git:github.com:jeprecated/pi-project-footer
 ```
 
 For local development:
