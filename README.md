@@ -112,6 +112,7 @@ jj: clean │ goal: active │ rtk: enabled
 ```sh
 npm install
 npm run typecheck
+npm test
 pi -e ./
 ```
 
