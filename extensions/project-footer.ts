@@ -33,6 +33,15 @@ type PathPalette = {
 	foreground: Rgb;
 };
 
+type ProjectChipSegment = {
+	label: string;
+	palettePath: string;
+};
+
+type ProjectIdentity = {
+	chipSegments: ProjectChipSegment[];
+};
+
 type StatusTone = Extract<ThemeColor, "success" | "warning" | "error" | "dim" | "text">;
 
 type NormalizedStatus = {
@@ -142,9 +151,38 @@ function sgrBg(color: Rgb): string {
 	return `\x1b[48;2;${color.r};${color.g};${color.b}m`;
 }
 
-function projectChip(fullPath: string, label: string): string {
+function projectChipSegment(fullPath: string, label: string): string {
 	const palette = pathPalette(fullPath);
 	return `${sgrBg(palette.background)}${sgrFg(palette.foreground)}${ANSI_BOLD} ${label} ${ANSI_RESET}`;
+}
+
+function projectChip(segments: ProjectChipSegment[]): string {
+	return segments.map((segment) => projectChipSegment(segment.palettePath, segment.label)).join("/");
+}
+
+function projectIdentity(filePath: string): ProjectIdentity {
+	const resolvedPath = resolve(filePath);
+	const pathParts = resolvedPath.split(/[\\/]+/);
+	const workspacesIndex = pathParts.lastIndexOf("workspaces");
+
+	if (workspacesIndex >= 0 && workspacesIndex + 2 < pathParts.length) {
+		const projectName = pathParts[workspacesIndex + 1];
+		const workspaceName = pathParts[workspacesIndex + 2];
+		if (projectName && workspaceName) {
+			const projectPath = pathParts.slice(0, workspacesIndex + 2).join("/") || resolvedPath;
+			const workspacePath = pathParts.slice(0, workspacesIndex + 3).join("/") || resolvedPath;
+			return {
+				chipSegments: [
+					{ label: projectName, palettePath: projectPath },
+					{ label: workspaceName, palettePath: workspacePath },
+				],
+			};
+		}
+	}
+
+	return {
+		chipSegments: [{ label: basename(resolvedPath) || resolvedPath, palettePath: resolvedPath }],
+	};
 }
 
 function shortPath(filePath: string): string {
@@ -352,8 +390,7 @@ class ProjectFooter implements Component {
 
 	private renderProjectLine(width: number): string {
 		const cwd = this.ctx.sessionManager.getCwd() || this.ctx.cwd;
-		const resolvedCwd = resolve(cwd);
-		const projectName = basename(resolvedCwd) || resolvedCwd;
+		const identity = projectIdentity(cwd);
 
 		let location = shortPath(cwd);
 		const branch = this.footerData.getGitBranch();
@@ -362,7 +399,7 @@ class ProjectFooter implements Component {
 		const sessionName = this.ctx.sessionManager.getSessionName();
 		if (sessionName) location = `${location} • ${sessionName}`;
 
-		const line = `${projectChip(resolvedCwd, projectName)} ${this.theme.fg("muted", location)}`;
+		const line = `${projectChip(identity.chipSegments)} ${this.theme.fg("muted", location)}`;
 		return truncateToWidth(line, width, this.theme.fg("dim", "…"));
 	}
 
@@ -549,6 +586,7 @@ export const __test__ = {
 	isNoGoalStatus,
 	normalizeStatus,
 	pathPalette,
+	projectIdentity,
 	sanitizeStatusText,
 	shortPath,
 	shouldShowStatus,

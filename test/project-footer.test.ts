@@ -105,6 +105,24 @@ test("project footer hashes the resolved full path into a stable palette", () =>
 	assert.notDeepEqual(first.background, other.background);
 });
 
+test("project footer identifies project workspaces by separate project and workspace segments", () => {
+	assert.deepEqual(projectFooter.projectIdentity("/home/jmo/Development/workspaces/usagent/agm-default-1"), {
+		chipSegments: [
+			{ label: "usagent", palettePath: "/home/jmo/Development/workspaces/usagent" },
+			{ label: "agm-default-1", palettePath: "/home/jmo/Development/workspaces/usagent/agm-default-1" },
+		],
+	});
+	assert.deepEqual(projectFooter.projectIdentity("/home/jmo/Development/workspaces/usagent/agm-default-1/subdir"), {
+		chipSegments: [
+			{ label: "usagent", palettePath: "/home/jmo/Development/workspaces/usagent" },
+			{ label: "agm-default-1", palettePath: "/home/jmo/Development/workspaces/usagent/agm-default-1" },
+		],
+	});
+	assert.deepEqual(projectFooter.projectIdentity("/home/jmo/Development/projects/pi-project-footer").chipSegments, [
+		{ label: "pi-project-footer", palettePath: "/home/jmo/Development/projects/pi-project-footer" },
+	]);
+});
+
 test("project footer normalizes known extension statuses into labeled segments", () => {
 	assert.deepEqual(projectFooter.normalizeStatus("jj", "jj: changes"), {
 		key: "jj",
